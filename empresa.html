@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arte & Alma Colombiana - Accesorios con Historia</title>
+    <style>
+        /* --- Importación de Fuentes de Google --- */
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap');
+
+        /* --- Estilos Generales y Reset --- */
+        :root {
+            --color-primario: #008080; /* Un verde azulado inspirado en el caribe y las esmeraldas */
+            --color-secundario: #D4AF37; /* Un dorado que evoca el oro precolombino */
+            --color-fondo: #FDF8F0; /* Un blanco hueso cálido y acogedor */
+            --color-texto: #333333;
+            --fuente-titulos: 'Playfair Display', serif;
+            --fuente-cuerpo: 'Montserrat', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--fuente-cuerpo);
+            line-height: 1.7;
+            background-color: var(--color-fondo);
+            color: var(--color-texto);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 80px 0;
+        }
+
+        h1, h2, h3 {
+            font-family: var(--fuente-titulos);
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            color: var(--color-primario);
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* --- Navegación --- */
+
+/* NUEVA CLASE para el contenedor principal del menú */
+.header-fixed {
+    background-color: white; /* Un fondo sólido es importante */
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1); /* Sombra para separarlo del contenido */
+    position: sticky; /* La propiedad que lo hace "pegajoso" */
+    top: 0; /* Lo pega en la parte superior de la pantalla */
+    z-index: 1000; /* Se asegura de que esté por encima de todo */
+    width: 100%;
+}
+
+/* La clase .navbar ahora solo se encarga de alinear los elementos internos */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 0; /* Podemos reducir un poco el padding aquí */
+}
+
+/* El resto de tu CSS para .logo, .nav-links, etc., se queda exactamente igual */
+.navbar .logo {
+    font-family: var(--fuente-titulos);
+    font-size: 1.8rem;
+    font-weight: 700;
+    text-decoration: none;
+    color: var(--color-primario);
+}
+.nav-links {
+    list-style: none;
+    display: flex;
+}
+.nav-links li {
+    margin-left: 30px;
+}
+.nav-links a {
+    text-decoration: none;
+    color: var(--color-texto);
+    font-weight: 700;
+    padding-bottom: 5px;
+    border-bottom: 2px solid transparent;
+    transition: border-color 0.3s;
+}
+.nav-links a:hover {
+    border-bottom-color: var(--color-secundario);
+}
+        /* --- Hero Section --- */
+        #inicio {
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .hero-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+        }
+
+        .hero-text {
+            flex: 1;
+            text-align: left;
+        }
+
+        .hero-text .frase {
+            font-family: var(--fuente-titulos);
+            font-style: italic;
+            font-size: 2rem;
+            margin-bottom: 30px;
+            color: var(--color-primario);
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-color: var(--color-secundario);
+            color: white;
+            padding: 15px 30px;
+            text-decoration: none;
+            font-weight: 700;
+            border-radius: 50px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .hero-image {
+            flex: 1;
+            text-align: center;
+        }
+
+        .hero-image img {
+            max-width: 450px;
+            border-radius: 20px;
+            box-shadow: 10px 10px 0px var(--color-primario);
+        }
+
+        /* --- Sección Empresa --- */
+        .historia-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+            margin-bottom: 60px;
+        }
+        
+        .historia-grid img {
+            border-radius: 10px;
+        }
+        
+        .historia-texto p {
+            margin-bottom: 15px;
+        }
+
+        /* --- Sección Servicios (Productos) --- */
+        #servicios {
+            background-color: white;
+        }
+
+        .productos-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .producto-card {
+            background: var(--color-fondo);
+            border: 1px solid #EAE0D5;
+            border-radius: 10px;
+            overflow: hidden;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .producto-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+        }
+
+        .producto-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+        
+        .producto-info {
+            padding: 25px;
+        }
+
+        .producto-info h3 {
+            color: var(--color-primario);
+            font-size: 1.5rem;
+        }
+        
+        .producto-info p {
+            margin-bottom: 20px;
+        }
+
+        .whatsapp-button {
+            display: inline-block;
+            background-color: #25D366;
+            color: white;
+            padding: 12px 25px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 700;
+            transition: background-color 0.3s;
+        }
+        
+        .whatsapp-button:hover {
+            background-color: #128C7E;
+        }
+
+        /* --- Sección Galería --- */
+        .galeria-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+        
+        .galeria-grid img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 5px;
+            transition: transform 0.3s, opacity 0.3s;
+        }
+        
+        .galeria-grid img:hover {
+            transform: scale(1.05);
+            opacity: 0.9;
+        }
+
+        /* --- Sección Contacto --- */
+        #contacto {
+             background-color: white;
+        }
+        
+        .contacto-contenido {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: flex-start;
+        }
+        
+        .mapa iframe {
+            width: 100%;
+            height: 400px;
+            border: none;
+            border-radius: 10px;
+        }
+        
+        .social-links {
+            text-align: center;
+            margin-top: 20px;
+        }
+        
+        .social-links h3 {
+            margin-bottom: 15px;
+        }
+        
+        .social-links a {
+            margin: 0 15px;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .social-links img {
+            width: 40px;
+            height: 40px;
+            transition: transform 0.3s;
+        }
+        
+        .social-links a:hover img {
+            transform: scale(1.1);
+        }
+
+        /* --- Footer --- */
+        footer {
+            background-color: var(--color-texto);
+            color: var(--color-fondo);
+            text-align: center;
+            padding: 20px 0;
+        }
+
+        /* --- Media Queries para Responsividad --- */
+        @media (max-width: 992px) {
+            .hero-content {
+                flex-direction: column-reverse;
+                text-align: center;
+            }
+            .hero-text {
+                text-align: center;
+            }
+            .hero-image img {
+                max-width: 350px;
+            }
+            .productos-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .contacto-contenido {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none; /* Simplificación para el ejemplo, se podría implementar un menú hamburguesa con JavaScript */
+            }
+            h2 {
+                font-size: 2rem;
+            }
+            .historia-grid {
+                grid-template-columns: 1fr;
+            }
+            .historia-grid:last-of-type {
+                grid-template-areas: "img" "txt";
+            }
+             .historia-grid:last-of-type img { order: -1; } /* Pone la imagen primero en móvil */
+            
+            .productos-grid {
+                grid-template-columns: 1fr;
+            }
+            .galeria-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        /* SECCIÓN MISIÓN Y VISIÓN */
+        .columna-texto{
+            margin-top: 60px;
+            text-align: center;
+        }
+
+        /* --- SECCIÓN VALORES --- */
+        .valores-seccion {
+            margin-top: 80px;
+            text-align: center;
+        }
+
+        .valores-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .valor-card {
+            background-color: #fff;
+            padding: 30px 20px;
+            border-radius: 10px;
+            border: 1px solid #E0E0E0;
+        }
+
+        .icono-valor {
+            width: 65px;
+            height: 65px;
+            margin: 0 auto 20px auto;
+            border-radius: 50%;
+            background-color: #EAF2FF; /* Un azul muy claro y sutil */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.3s;
+        }
+
+        .valor-card:hover .icono-valor {
+            transform: scale(1.1) rotate(10deg);
+        }
+
+        .icono-valor svg {
+            width: 32px;
+            height: 32px;
+            color: var(--color-primario);
+        }
+
+        .valor-card h4 {
+            font-family: var(--fuente-cuerpo);
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--color-primario);
+            margin-bottom: 10px;
+        }
+
+        /* --- SECCIÓN EQUIPO --- */
+        .equipo-seccion {
+            margin-top: 80px;
+            text-align: center;
+        }
+
+        .equipo-seccion h3 {
+            font-size: 2.2rem;
+        }
+
+        .subtitulo-equipo {
+            max-width: 600px;
+            margin: 0 auto 40px auto;
+            font-size: 1.1rem;
+            color: #666;
+        }
+
+        .equipo-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+        }
+
+        .miembro-card {
+            background-color: white;
+            padding: 30px 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .miembro-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .miembro-card img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 0 auto 20px auto;
+            border: 5px solid white;
+            box-shadow: 0 0 15px rgba(0,0,0,0.1);
+        }
+
+        .miembro-card h4 {
+            font-family: var(--fuente-titulos);
+            font-size: 1.5rem;
+            color: var(--color-primario);
+            margin-bottom: 5px;
+        }
+
+        .miembro-card .cargo {
+            font-weight: 700;
+            color: var(--color-secundario);
+            font-style: italic;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+        }
+        
+        /* --- SECCIÓN SERVICIOS (PRODUCTOS) --- */
+        .productos-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .producto-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .producto-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+        }
+
+        .producto-card img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+        }
+        
+        .producto-info {
+            padding: 25px;
+        }
+        
+        .producto-info p {
+            margin-bottom: 20px;
+        }
+
+        .whatsapp-button {
+            display: inline-block;
+            background-color: #25D366;
+            color: white;
+            padding: 12px 25px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 700;
+            transition: background-color 0.3s, transform 0.3s;
+        }
+        
+        .whatsapp-button:hover {
+            background-color: #128C7E;
+            transform: scale(1.05);
+        }
+
+        /* --- SECCIÓN GALERÍA (ESTILO CINTA HORIZONTAL) --- */
+        .galeria-grid {
+            display: flex;
+            flex-wrap: nowrap;
+            overflow-x: auto;
+            gap: 15px;
+            padding-bottom: 15px;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: thin;
+            scrollbar-color: var(--color-secundario) #f1f1f1;
+        }
+
+        .galeria-grid::-webkit-scrollbar {
+            height: 8px;
+        }
+        .galeria-grid::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+        .galeria-grid::-webkit-scrollbar-thumb {
+            background: var(--color-secundario);
+            border-radius: 10px;
+        }
+        .galeria-grid::-webkit-scrollbar-thumb:hover {
+            background: #b39b36;
+        }
+
+        .galeria-grid img {
+            width: 160px;
+            height: 160px;
+            object-fit: cover;
+            border-radius: 8px;
+            flex-shrink: 0;
+            transition: transform 0.3s;
+        }
+
+        .galeria-grid img:hover {
+            transform: scale(1.05);
+            cursor: pointer;
+        }
+
+        /* --- SECCIÓN CONTACTO (FORMULARIO) --- */
+        #contacto {
+            background-color: #e9ecef;
+        }
+        .form-container {
+            max-width: 700px;
+            margin: auto;
+            background-color: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 700;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            font-family: var(--fuente-cuerpo);
+        }
+        
+        .form-group textarea {
+            resize: vertical;
+            height: 120px;
+        }
+        
+        .submit-button {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            background-color: var(--color-primario);
+            color: white;
+            font-size: 1.1rem;
+            font-weight: 700;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .submit-button:hover {
+            background-color: #0B3A82;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: var(--color-texto);
+            color: var(--color-fondo);
+            text-align: center;
+            padding: 25px 0;
+        }
+
+        /* --- MEDIA QUERIES PARA RESPONSIVIDAD --- */
+        @media (max-width: 992px) {
+            .productos-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .layout-dos-columnas {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            .equipo-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .valores-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+             h2 { font-size: 2.2rem; }
+            .slide-content .frase { font-size: 2rem; }
+            .productos-grid {
+                grid-template-columns: 1fr;
+            }
+            .equipo-grid {
+                grid-template-columns: 1fr;
+            }
+            .valores-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header-fixed">
+    <div class="container">
+        <nav class="navbar">
+            <a href="#inicio" class="logo">Arte & Alma</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="empresa.html">Empresa</a></li>
+                <li><a href="servicios.html">Servicios</a></li>
+                <li><a href="galeria.html">Galería</a></li>
+                <li><a href="contacto.html">Contacto</a></li>
+            </ul>
+        </nav>
+    </div>
+    </header>
+
+    <main>
+        <!-- Aquí comienza la historia -->
+<section id="empresa" class="container">
+    <h2>Nuestra Esencia</h2>
+    
+    <div class="layout-dos-columnas">
+        <div class="columna-texto">
+            <h3>Misión</h3>
+            <p>Celebrar y preservar la riqueza de la artesanía colombiana, transformando técnicas ancestrales en accesorios únicos y contemporáneos para conectar a las mujeres del mundo con el alma de Colombia.</p>
+        </div>
+        <div class="columna-texto">
+            <h3>Visión</h3>
+            <p>Ser reconocidos globalmente como la marca referente de moda ética y artesanal de Colombia, impulsando el talento de nuestros artesanos y siendo un símbolo de comercio justo y desarrollo social.</p>
+    </div>
+         <div class="valores-seccion">
+                <h3>Nuestros Pilares</h3>
+                <div class="valores-grid">
+                    <div class="valor-card">
+                        <div class="icono-valor">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 22s2-2 5-2 5 2 5 2-2-2-5-2-5 2-5 2zM17 2c-3.14 3.14-3 5-3 5s2-2 5-2 5 2 5 2-1.86-1.86-5-5zM2 17s2-2 5-2 5 2 5 2-2-2-5-2-5 2-5 2z"/></svg>
+                        </div>
+                        <h4>Autenticidad</h4>
+                        <p>Cada pieza es un reflejo genuino de nuestras raíces, técnicas e historias colombianas.</p>
+                    </div>
+
+                    <div class="valor-card">
+                        <div class="icono-valor">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.7 10.3a2.41 2.41 0 0 0 0 3.41l7.59 7.59a2.41 2.41 0 0 0 3.41 0l7.59-7.59a2.41 2.41 0 0 0 0-3.41l-7.59-7.59a2.41 2.41 0 0 0-3.41 0z"/></svg>
+                        </div>
+                        <h4>Calidad y Excelencia</h4>
+                        <p>Nos apasiona la perfección en cada detalle, garantizando piezas hermosas y duraderas.</p>
+                    </div>
+
+                    <div class="valor-card">
+                        <div class="icono-valor">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10h12v5H7z"/><path d="M2 10h1.5a2.5 2.5 0 0 1 2.5 2.5V15"/><path d="M22 10h-1.5a2.5 2.5 0 0 0-2.5 2.5V15"/><path d="M12 15V9a2 2 0 0 0-2-2H8"/><path d="m14 9-2-2-2 2"/></svg>
+                        </div>
+                        <h4>Comercio Justo</h4>
+                        <p>Fomentamos relaciones de respeto y remuneración justa que dignifican el trabajo de nuestros artesanos.</p>
+                    </div>
+
+                    <div class="valor-card">
+                        <div class="icono-valor">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 4.8-4.8 1.9 4.8 1.9L12 16l1.9-4.8 4.8-1.9-4.8-1.9L12 3z"/><path d="M5 21v-3.5h3.5"/><path d="M19 3v3.5h-3.5"/></svg>
+                        </div>
+                        <h4>Pasión Creativa</h4>
+                        <p>Fusionamos tradición con diseño contemporáneo para crear accesorios únicos que inspiran.</p>
+                    </div>
+                </div>
+            </div>
+    </div>
+    
+    <div class="equipo-seccion">
+        <h3>Nuestro Equipo</h3>
+        <p class="subtitulo-equipo">Las manos y el corazón detrás de cada creación.</p>
+        <div class="equipo-grid">
+            <div class="miembro-card">
+                <img src="IMG/Persona 1.png" alt="Foto de la Fundadora">
+                <h4>Elena Vélez</h4>
+                <p class="cargo">Fundadora y Directora Creativa</p>
+                <p>El alma visionaria de la marca. Elena transforma las historias de su abuela en diseños que conectan con la mujer moderna.</p>
+            </div>
+            <div class="miembro-card">
+                <img src="IMG/Persona 2.png" alt="Foto de la Maestra Artesana">
+                <h4>Carlos Mendoza</h4>
+                <p class="cargo">Maestro Artesano</p>
+                <p>Guardiá de las técnicas ancestrales. Con sus manos expertas, asegura la calidad y la magia en cada pieza.</p>
+            </div>
+            <div class="miembro-card">
+                <img src="IMG/Persona 3.png" alt="Foto del Líder de Comunidad">
+                <h4>Isabel Rojas</h4>
+                <p class="cargo">Líder de Comunidades</p>
+                <p>Es el puente con nuestros artesanos aliados, garantizando prácticas de comercio justo y desarrollo sostenible.</p>
+            </div>
+            <div class="miembro-card">
+                <img src="IMG/Persona 4.png" alt="Foto de la Encargada de Comunicaciones">
+                <h4>Sofía Castro</h4>
+                <p class="cargo">Encargada de Comunicaciones</p>
+                <p>La voz que comparte nuestras historias. Conecta con nuestra comunidad y se asegura de que tu experiencia sea única.</p>
+            </div>
+        </div>
+    </div>
+
+</section>
+
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Arte & Alma Colombiana. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

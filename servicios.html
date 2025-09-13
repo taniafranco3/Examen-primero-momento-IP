@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arte & Alma Colombiana - Accesorios con Historia</title>
+    <style>
+        /* --- Importación de Fuentes de Google --- */
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap');
+
+        /* --- Estilos Generales y Reset --- */
+        :root {
+            --color-primario: #008080; /* Un verde azulado inspirado en el caribe y las esmeraldas */
+            --color-secundario: #D4AF37; /* Un dorado que evoca el oro precolombino */
+            --color-fondo: #FDF8F0; /* Un blanco hueso cálido y acogedor */
+            --color-texto: #333333;
+            --fuente-titulos: 'Playfair Display', serif;
+            --fuente-cuerpo: 'Montserrat', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--fuente-cuerpo);
+            line-height: 1.7;
+            background-color: var(--color-fondo);
+            color: var(--color-texto);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 80px 0;
+        }
+
+        h1, h2, h3 {
+            font-family: var(--fuente-titulos);
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            color: var(--color-primario);
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+         /* --- Navegación --- */
+
+/* NUEVA CLASE para el contenedor principal del menú */
+.header-fixed {
+    background-color: white; /* Un fondo sólido es importante */
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1); /* Sombra para separarlo del contenido */
+    position: sticky; /* La propiedad que lo hace "pegajoso" */
+    top: 0; /* Lo pega en la parte superior de la pantalla */
+    z-index: 1000; /* Se asegura de que esté por encima de todo */
+    width: 100%;
+}
+
+/* La clase .navbar ahora solo se encarga de alinear los elementos internos */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 0; /* Podemos reducir un poco el padding aquí */
+}
+
+/* El resto de tu CSS para .logo, .nav-links, etc., se queda exactamente igual */
+.navbar .logo {
+    font-family: var(--fuente-titulos);
+    font-size: 1.8rem;
+    font-weight: 700;
+    text-decoration: none;
+    color: var(--color-primario);
+}
+.nav-links {
+    list-style: none;
+    display: flex;
+}
+.nav-links li {
+    margin-left: 30px;
+}
+.nav-links a {
+    text-decoration: none;
+    color: var(--color-texto);
+    font-weight: 700;
+    padding-bottom: 5px;
+    border-bottom: 2px solid transparent;
+    transition: border-color 0.3s;
+}
+.nav-links a:hover {
+    border-bottom-color: var(--color-secundario);
+}
+        /* --- Hero Section --- */
+        #inicio {
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .hero-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+        }
+
+        .hero-text {
+            flex: 1;
+            text-align: left;
+        }
+
+        .hero-text .frase {
+            font-family: var(--fuente-titulos);
+            font-style: italic;
+            font-size: 2rem;
+            margin-bottom: 30px;
+            color: var(--color-primario);
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-color: var(--color-secundario);
+            color: white;
+            padding: 15px 30px;
+            text-decoration: none;
+            font-weight: 700;
+            border-radius: 50px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .hero-image {
+            flex: 1;
+            text-align: center;
+        }
+
+        .hero-image img {
+            max-width: 450px;
+            border-radius: 20px;
+            box-shadow: 10px 10px 0px var(--color-primario);
+        }
+
+        /* --- Sección Empresa --- */
+        .historia-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+            margin-bottom: 60px;
+        }
+        
+        .historia-grid img {
+            border-radius: 10px;
+        }
+        
+        .historia-texto p {
+            margin-bottom: 15px;
+        }
+
+        /* --- Sección Servicios (Productos) --- */
+        #servicios {
+            background-color: white;
+        }
+
+        .productos-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .producto-card {
+            background: var(--color-fondo);
+            border: 1px solid #EAE0D5;
+            border-radius: 10px;
+            overflow: hidden;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .producto-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+        }
+
+        .producto-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+        
+        .producto-info {
+            padding: 25px;
+        }
+
+        .producto-info h3 {
+            color: var(--color-primario);
+            font-size: 1.5rem;
+        }
+        
+        .producto-info p {
+            margin-bottom: 20px;
+        }
+
+        .whatsapp-button {
+            display: inline-block;
+            background-color: #25D366;
+            color: white;
+            padding: 12px 25px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 700;
+            transition: background-color 0.3s;
+        }
+        
+        .whatsapp-button:hover {
+            background-color: #128C7E;
+        }
+
+        /* --- Sección Galería --- */
+        .galeria-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+        
+        .galeria-grid img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 5px;
+            transition: transform 0.3s, opacity 0.3s;
+        }
+        
+        .galeria-grid img:hover {
+            transform: scale(1.05);
+            opacity: 0.9;
+        }
+
+        /* --- Sección Contacto --- */
+        #contacto {
+             background-color: white;
+        }
+        
+        .contacto-contenido {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: flex-start;
+        }
+        
+        .mapa iframe {
+            width: 100%;
+            height: 400px;
+            border: none;
+            border-radius: 10px;
+        }
+        
+        .social-links {
+            text-align: center;
+            margin-top: 20px;
+        }
+        
+        .social-links h3 {
+            margin-bottom: 15px;
+        }
+        
+        .social-links a {
+            margin: 0 15px;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .social-links img {
+            width: 40px;
+            height: 40px;
+            transition: transform 0.3s;
+        }
+        
+        .social-links a:hover img {
+            transform: scale(1.1);
+        }
+
+        /* --- Footer --- */
+        footer {
+            background-color: var(--color-texto);
+            color: var(--color-fondo);
+            text-align: center;
+            padding: 20px 0;
+        }
+
+        /* --- Media Queries para Responsividad --- */
+        @media (max-width: 992px) {
+            .hero-content {
+                flex-direction: column-reverse;
+                text-align: center;
+            }
+            .hero-text {
+                text-align: center;
+            }
+            .hero-image img {
+                max-width: 350px;
+            }
+            .productos-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .contacto-contenido {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none; /* Simplificación para el ejemplo, se podría implementar un menú hamburguesa con JavaScript */
+            }
+            h2 {
+                font-size: 2rem;
+            }
+            .historia-grid {
+                grid-template-columns: 1fr;
+            }
+            .historia-grid:last-of-type {
+                grid-template-areas: "img" "txt";
+            }
+             .historia-grid:last-of-type img { order: -1; } /* Pone la imagen primero en móvil */
+            
+            .productos-grid {
+                grid-template-columns: 1fr;
+            }
+            .galeria-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+                /* --- SECCIÓN SERVICIOS (TIENDA DE PRODUCTOS) --- */
+        .productos-grid-tienda {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .producto-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .producto-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+        }
+
+        .producto-imagen-contenedor {
+            width: 100%;
+            padding-top: 100%; /* Proporción cuadrada 1:1 */
+            position: relative;
+        }
+        
+        .producto-imagen-contenedor img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .producto-info {
+            padding: 20px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1; /* Permite que este div crezca y ocupe el espacio */
+        }
+        
+        .producto-info h3 {
+            font-size: 1.3rem;
+            color: var(--color-texto);
+            margin-bottom: 10px;
+        }
+        
+        .producto-descripcion {
+            font-size: 0.9rem;
+            color: #666;
+            flex-grow: 1; /* Empuja el precio y el botón hacia abajo */
+            margin-bottom: 15px;
+        }
+        
+        .producto-precio {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--color-primario);
+            margin-bottom: 20px;
+        }
+
+        .add-to-cart-btn {
+            background-color: var(--color-primario);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            width: 100%;
+            border-radius: 50px;
+            font-weight: 700;
+            font-family: var(--fuente-cuerpo);
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.3s;
+        }
+        
+        .add-to-cart-btn:hover {
+            background-color: #0B3A82;
+            transform: scale(1.05);
+        }
+
+
+    </style>
+</head>
+<body>
+
+    <header class="header-fixed">
+    <div class="container">
+        <nav class="navbar">
+            <a href="#inicio" class="logo">Arte & Alma</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="empresa.html">Empresa</a></li>
+                <li><a href="servicios.html">Servicios</a></li>
+                <li><a href="galeria.html">Galería</a></li>
+                <li><a href="contacto.html">Contacto</a></li>
+            </ul>
+        </nav>
+    </div>
+    </header>
+
+    <main>
+    <section id="servicios" class="container">
+        <h2>Nuestra Colección de Joyería</h2>
+    <div class="productos-grid-tienda">
+        <div class="producto-card">
+            <div class="producto-imagen-contenedor">
+                <img src="IMG/Joyas 1.webp" alt="accesorios1">
+            </div>
+            <div class="producto-info">
+                <h3>Aretes Filigrana 'Mompox'</h3>
+                <p class="producto-descripcion">Tejidos a mano en plata con baño de oro, un tributo a la tradición orfebre de Mompox. Elegancia sutil.</p>
+                <div class="producto-precio">$250.000 COP</div>
+                <button class="add-to-cart-btn">Añadir al carrito</button>
+            </div>
+        </div>
+
+        <div class="producto-card">
+            <div class="producto-imagen-contenedor">
+                <img src="IMG/Joyas 2.webp" alt="Anillo con Esmeralda">
+            </div>
+            <div class="producto-info">
+                <h3>Anillo 'Gota Esmeralda'</h3>
+                <p class="producto-descripcion">Plata de ley 925 con una esmeralda colombiana en bruto. La energía pura de nuestras montañas andinas.</p>
+                <div class="producto-precio">$550.000 COP</div>
+                <button class="add-to-cart-btn">Añadir al carrito</button>
+            </div>
+        </div>
+
+        <div class="producto-card">
+            <div class="producto-imagen-contenedor">
+                <img src="IMG/joyas 3.webp" alt="Collar de Semillas de Tagua">
+            </div>
+            <div class="producto-info">
+                <h3>Collar 'Alma de Tagua'</h3>
+                <p class="producto-descripcion">Semillas de "marfil vegetal" del Amazonas talladas y teñidas a mano. Sostenible y vibrante.</p>
+                <div class="producto-precio">$180.000 COP</div>
+                <button class="add-to-cart-btn">Añadir al carrito</button>
+            </div>
+        </div>
+
+        <div class="producto-card">
+             <div class="producto-imagen-contenedor">
+                <img src="IMG/joyas 4.webp" alt="Pulseras con dijes Precolombinos">
+            </div>
+            <div class="producto-info">
+                <h3>Pulsera 'Ancestral Quimbaya'</h3>
+                <p class="producto-descripcion">Pulsera de cuero genuino con dijes inspirados en el arte precolombino Quimbaya. Fuerza y misterio.</p>
+                <div class="producto-precio">$120.000 COP</div>
+                <button class="add-to-cart-btn">Añadir al carrito</button>
+            </div>
+        </div>
+
+        <div class="producto-card">
+            <div class="producto-imagen-contenedor">
+                <img src="IMG/joyería 3.jfif" alt="Prendedor Mariposa Mágica">
+            </div>
+            <div class="producto-info">
+                <h3>Broche 'Mariposa Esmeralda'</h3>
+                <p class="producto-descripcion">Un delicado prendedor de bronce con baño de oro y esmaltes verdes, simbolizando la biodiversidad.</p>
+                <div class="producto-precio">$160.000 COP</div>
+                <button class="add-to-cart-btn">Añadir al carrito</button>
+            </div>
+        </div>
+
+        <div class="producto-card">
+             <div class="producto-imagen-contenedor">
+                <img src="IMG/joyería 7.jfif" alt="Aros de cuentas de cristal">
+            </div>
+            <div class="producto-info">
+                <h3>Aros 'Cielo Guajiro'</h3>
+                <p class="producto-descripcion">Aros grandes elaborados con micro-cuentas de cristal en tonos azules y turquesas. Ligeros y vibrantes.</p>
+                <div class="producto-precio">$110.000 COP</div>
+                <button class="add-to-cart-btn">Añadir al carrito</button>
+            </div>
+        </div>
+    </div>
+</section>
+        <section id="servicios">
+            <div class="container">
+                <h2>Nuestros Tesoros Hechos a Mano</h2>
+                <div class="productos-grid">
+                    <div class="producto-card">
+                        <img src="IMG/Accesorio 1.jfif" alt="Aretes de filigrana">
+                        <div class="producto-info">
+                            <h3>Aretes 'Sol de Mompox'</h3>
+                            <p>Tejidos a mano en filigrana de plata, inspirados en los destellos del sol sobre el río Magdalena. Pura elegancia y tradición.</p>
+                            <a href="https://wa.me/573001234567?text=Hola!%20Estoy%20interesada%20en%20los%20Aretes%20'Sol%20de%20Mompox'." target="_blank" class="whatsapp-button">Comprar por WhatsApp</a>
+                        </div>
+                    </div>
+                    <div class="producto-card">
+                        <img src="IMG/Accesorio 2.webp" alt="Collar de semillas de tagua">
+                        <div class="producto-info">
+                            <h3>Collar 'Corazón Amazónico'</h3>
+                            <p>Elaborado con semillas de tagua pulidas, conocidas como el 'marfil vegetal'. Un tributo a la biodiversidad y la belleza de nuestra selva.</p>
+                            <a href="https://wa.me/573001234567?text=Hola!%20Estoy%20interesada%20en%20el%20Collar%20'Corazón%20Amazónico'." target="_blank" class="whatsapp-button">Comprar por WhatsApp</a>
+                        </div>
+                    </div>
+                    <div class="producto-card">
+                        <img src="IMG/Accesorio 3.jfif" alt="Pulsera Wayúu">
+                        <div class="producto-info">
+                            <h3>Pulsera 'Kanasü Wayúu'</h3>
+                            <p>Cada hebra de esta pulsera cuenta una leyenda Guajira. Un diseño vibrante y lleno de fuerza que adorna tu muñeca con cultura.</p>
+                            <a href="https://wa.me/573001234567?text=Hola!%20Estoy%20interesada%20en%20la%20Pulsera%20'Kanasü%20Wayúu'." target="_blank" class="whatsapp-button">Comprar por WhatsApp</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+    
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Arte & Alma Colombiana. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
